@@ -1,29 +1,48 @@
-### Option 1: Desktop Executable (Recommended)
-
-1. Download executable for your OS
-2. Run CVBuilder
-3. Paste Job Description
-4. Select ATS Profile
-5. Export CV
-
-📸 
-
-
-<img width="154" height="91" alt="image" src="https://github.com/user-attachments/assets/9ab08752-084c-4ac0-9e6f-0eb639fe6b53" />
-
----
-
-### Option 2: Run from Source
+## Local (Streamlit)
 
 ```bash
 gitclone https://github.com/coseus/CVBuilder.git
 cd CVBuilder
-python -m venv venv
-source venv/bin/activate# Windows: venv\Scripts\activate
+
+python -m venv .venv
+source .venv/bin/activate# Linux
+# or .venv\Scripts\activate (Windows)
+
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
 ---
 
-More..
+## Streamlit Cloud
+
+1. Push repo to GitHub
+2. Streamlit Cloud → New app
+3. Entry point: `app.py`
+4. Deploy
+
+⚠️ Cloud filesystem is ephemeral (expected).
+
+---
+
+## Desktop Executables
+
+### Windows
+
+```bash
+pip install -r requirements.txt
+pip install -r requirements-build.txt
+py -m PyInstaller cvbuilderats_windows.spec --noconfirm --clean
+```
+
+### Linux
+
+```bash
+pip install -r requirements.txt
+pip install -r requirements-build.txt
+python3 -m PyInstaller cvbuilderats_linux.spec --noconfirm --clean
+chmod +x dist/CVBuilder
+```
+
+---
+
