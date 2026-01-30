@@ -1,34 +1,90 @@
-### Single Source of Truth (Job Description)
+## 1. Single CV State
 
-CVBuilder uses **ONE Job Description field**:
+All data lives in **one dictionary**:
+
+```python
+st.session_state.cv
+```
+
+This includes:
+
+- Personal info
+- Summary bullets
+- Skills
+- Experience & education
+- ATS profile
+- Job description & analysis
+- Export settings
+
+**Why:** guarantees consistency across UI & exports.
+
+---
+
+## 2. Single Job Description (Source of Truth)
 
 ```python
 cv["job_description"]
 ```
 
-This field is shared across:
+Used by:
 
 - ATS Optimizer
 - Job Description Analyzer
 - ATS Helper
 - ATS Score Dashboard
 
-✔ No duplicate copy-paste
-
-✔ Always in sync
+No duplicate inputs. No desync.
 
 ---
 
-### Profile Merge Order
+## 3. ATS Profiles vs Domain Libraries
 
-Profiles are merged in a strict, predictable order:
+### ATS Profile
+
+Defines *who you are*:
+
+- job titles
+- custom keywords
+- verbs / metrics
+- domain
+
+### Domain Library
+
+Defines *how that domain speaks*:
+
+- standardized keywords
+- common tools
+- domain-specific metrics
+
+### Merge order (critical)
 
 ```
-Core Library → Domain Library → Selected Profile
+Core Library
+→ Domain Library
+→ Selected Profile
 ```
 
-This ensures:
+Later layers override earlier ones.
 
-- Consistent terminology
-- Domain-specific accuracy
-- User overrides always win
+---
+
+## 4. Domains Index (UI-only)
+
+`domains_index.yaml` is used **only for UI filtering**:
+
+- IT / Non-IT
+- profile grouping
+- friendly labels
+
+It does **not** affect scoring logic.
+
+---
+
+## 5. Explainable ATS Scoring
+
+No black box:
+
+- keyword coverage %
+- present vs missing
+- bucket-level visibility
+- actionable suggestions
